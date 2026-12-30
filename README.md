@@ -18,6 +18,44 @@ The add-on runs on your router. It reads Last War's own network traffic while yo
 
 It is not made by, or affiliated with, the game's publisher. It is provided "as is".
 
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph home["Your home"]
+        phone["📱 Your phone or PC<br/>playing Last War<br/>on the router's Wi-Fi"]
+        subgraph box["GL.iNet router + the add-on"]
+            capture["Capture<br/>sees only Last War's traffic"]
+            decoder["Decoder<br/>turns it into readable records"]
+            db[("Your data<br/>stays on the router")]
+            page["Your page<br/>http://router:5298<br/>password protected"]
+            fwd["Alliance sender<br/>only if you agree"]
+            backup["Nightly backup<br/>encrypted on the router"]
+            updater["Daily update check"]
+        end
+    end
+    game["Last War servers"]
+    service["Alliance service<br/>alliance records + portal"]
+    portal["Alliance portal<br/>for the people your alliance chooses"]
+    storage[("Cloud storage<br/>encrypted backups")]
+    releases["Releases<br/>(this repository)"]
+
+    phone <-->|"game traffic, unchanged"| game
+    phone -.->|"passes through"| capture
+    capture --> decoder --> db --> page
+    phone -->|"you open your page"| page
+    db --> fwd -->|"alliance records only"| service --> portal
+    db --> backup
+    backup -->|"asks for a one-time upload link"| service
+    backup -->|"uploads the encrypted file"| storage
+    updater -->|"signed releases"| releases
+```
+
+- **On your router:** the add-on reads Last War's own traffic as it passes through, never the game itself. It turns that traffic into your accounts, troops, buildings, timers and events, and keeps them on the router. Your page shows them, and only your password opens it.
+- **Your alliance:** if you agree, the router sends alliance records (members, donations, kills, events) to the alliance service. There, the people your alliance chooses see the whole alliance. The page shows exactly what is sent before you agree, and you can stop it at any time.
+- **Backups:** every night the router encrypts a backup of its data. The key is locked with your page's password, so the files can only be opened with that password. The alliance service hands out a one-time upload link, and never sees your data or your key. After a firmware update with **Keep settings** ticked, the add-on reinstalls itself and restores the last backup.
+- **Updates:** once a day the router checks this repository for a new version. It installs only releases signed with the release key. If a new version doesn't start properly, it goes back to the one it had.
+
 ## Installing
 
 1. Download the newest `lws-assistant_<version>_aarch64_cortex-a53.ipk` from [Releases](../../releases).
