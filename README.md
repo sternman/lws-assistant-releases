@@ -12,49 +12,46 @@ This repository only holds the install files for the Last War assistant add-on f
 
 Only the routers listed here are supported. More will be added once they've been tested.
 
-## What it does
-
-The add-on runs on your router. It reads Last War's own network traffic while you play on a device connected to the router, and shows your accounts on a page on the router. If you agree, it sends alliance records to the alliance's service. The page tells you exactly what is sent before you agree, and you can stop it at any time.
-
-It is not made by, or affiliated with, the game's publisher. It is provided "as is".
-
 ## How it works
+
+Play Last War the way you always do. The add-on on your router keeps track of your account for you, and puts it all on one page.
 
 ```mermaid
 flowchart LR
-    subgraph home["Your home"]
-        phone["📱 Your phone or PC<br/>playing Last War<br/>on the router's Wi-Fi"]
-        subgraph box["GL.iNet router + the add-on"]
-            capture["Capture<br/>sees only Last War's traffic"]
-            decoder["Decoder<br/>turns it into readable records"]
-            db[("Your data<br/>stays on the router")]
-            page["Your page<br/>http://router:5298<br/>password protected"]
-            fwd["Alliance sender<br/>only if you agree"]
-            backup["Nightly backup<br/>encrypted on the router"]
-            updater["Daily update check"]
-        end
-    end
-    game["Last War servers"]
-    service["Alliance service<br/>alliance records + portal"]
-    portal["Alliance portal<br/>for the people your alliance chooses"]
-    storage[("Cloud storage<br/>encrypted backups")]
-    releases["Releases<br/>(this repository)"]
+    you["📱 You play Last War<br/>as usual, on your router's Wi-Fi"]
+    router["📶 Your router<br/>with the add-on"]
+    page["📊 Your own page<br/>timers, troops, events, squads"]
+    alliance["🤝 Your alliance<br/>kills, rallies, help"]
+    backup["🔒 Nightly backup<br/>encrypted, only you can open it"]
+    updates["⬆️ New versions<br/>signed, installed by itself"]
 
-    phone <-->|"game traffic, unchanged"| game
-    phone -.->|"passes through"| capture
-    capture --> decoder --> db --> page
-    phone -->|"you open your page"| page
-    db --> fwd -->|"alliance records only"| service --> portal
-    db --> backup
-    backup -->|"asks for a one-time upload link"| service
-    backup -->|"uploads the encrypted file"| storage
-    updater -->|"signed releases"| releases
+    you --> router --> page
+    router -.->|only if you agree| alliance
+    router --> backup
+    updates --> router
 ```
 
-- **On your router:** the add-on reads Last War's own traffic as it passes through, never the game itself. It turns that traffic into your accounts, troops, buildings, timers and events, and keeps them on the router. Your page shows them, and only your password opens it.
-- **Your alliance:** if you agree, the router sends alliance records (members, donations, kills, events) to the alliance service. There, the people your alliance chooses see the whole alliance. The page shows exactly what is sent before you agree, and you can stop it at any time.
-- **Backups:** every night the router encrypts a backup of its data. The key is locked with your page's password, so the files can only be opened with that password. The alliance service hands out a one-time upload link, and never sees your data or your key. After a firmware update with **Keep settings** ticked, the add-on reinstalls itself and restores the last backup.
-- **Updates:** once a day the router checks this repository for a new version. It installs only releases signed with the release key. If a new version doesn't start properly, it goes back to the one it had.
+### What you get
+
+- **Every timer in one place.** Builders, research, barracks, hospital and titles, with a warning when a builder or barracks sits idle.
+- **Know when to spend.** The Arms Race and VS schedule, with the double-points windows marked, and which speed-ups are worth using now.
+- **Your army at a glance.** Troops per tier, the hospital, training queues, and a battle log of your fights.
+- **Stronger squads.** A squad and gear optimizer that points out the empty or weak priority slots on your main squad.
+- **The map, sorted.** Secret tasks, gold zombies, Doom Walkers and bases about to blow from the virus.
+- **Season help.** Your season day, the boss, profession progress and the virus rankings.
+
+### For your alliance
+
+If you agree, your router shares alliance records with your alliance's service. The people your alliance chooses then see each member's monster kills, rallies and help, day by day, across everyone who takes part. The page shows exactly what is shared before you agree, and you can stop at any time.
+
+### Safe by design
+
+- **It only watches.** The add-on reads the game's traffic as it passes through your router. It never touches the game, your phone or your account.
+- **Your data stays home.** It's kept on your router, behind your own password. Only the alliance records you agree to share, and your encrypted backup, ever leave it.
+- **Backups only you can open.** Every night your router makes an encrypted backup, locked with your page's password. If you update the router's firmware (with Keep settings ticked), the add-on comes back by itself with your data.
+- **Updates that look after themselves.** Your router checks for a new version once a day. It installs only versions signed by the author. If one doesn't start properly, it goes back to the one that worked.
+
+It is not made by, or affiliated with, the game's publisher. It is provided "as is".
 
 ## Installing
 
@@ -64,7 +61,7 @@ flowchart LR
 
 ## Updates
 
-Once installed, the router checks for a new version once a day and updates itself. Every release is signed, and the router checks the signature before installing. If a new version doesn't start properly, the router goes back to the version it had, by itself. The router's page shows which version is running and how the last check went.
+Updates install by themselves (see above). Your page shows which version is running and how the last check went.
 
 ## Removing
 
